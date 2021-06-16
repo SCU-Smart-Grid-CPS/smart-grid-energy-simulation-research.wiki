@@ -40,16 +40,16 @@ In the java file for the federate receiving a no-delay interaction:
 >   `}`
 
 If there are multiple, can modify the code to allow for multiple booleans at once rather than pasting several while loops.
->    `while (!receivedSimTime || !recProc) {`
->       `log.info("waiting to receive SimTime...");`
->       `synchronized (lrc) {`
->              `lrc.tick();`
->       `}`
->       `checkReceivedSubscriptions();`
->       `if (!receivedSimTime || !recProc) {`
->              `CpswtUtils.sleep(1000);`
->       `}`
->   `}`
+>    `while (!receivedSimTime || !recProc) {
+>       log.info("waiting to receive SimTime...");
+>       synchronized (lrc) {
+>              lrc.tick();
+>       }
+>       checkReceivedSubscriptions();
+>       if (!receivedSimTime || !recProc) {
+>              CpswtUtils.sleep(1000);
+>       }
+>   }`
 
 * If the booleans are not reset to false again, on the next timestep it still will read true and will not get reset. To fix this, set each variable to false right after the while loop with:
  `variableName = false;`
