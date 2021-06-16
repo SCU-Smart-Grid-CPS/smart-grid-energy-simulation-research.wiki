@@ -1,1 +1,1 @@
-Welcome to the smart-grid-energy-simulation-research wiki!
+Welcome to the smart-grid-energy-simulation-research wiki! This currently contains Brian's tutorials and instructions on using UCEF, Energy Plus, and Linux in general for onboarding and reference purposes.
