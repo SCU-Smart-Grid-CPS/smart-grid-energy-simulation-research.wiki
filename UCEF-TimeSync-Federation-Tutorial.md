@@ -1,12 +1,13 @@
 In this tutorial, we will improve upon the timestep project by making everything run on a single step. You may have noticed that the timestep has a pattern like this:
-
+![](https://github.com/SCU-Smart-Grid-CPS/smart-grid-energy-simulation-research/blob/Tutorials/screenshots/TimestepPattern1.png)
 However, this in a physical sense means that the data from socket takes a whole timestep to arrive at processor and control, then another timestep for the processor data based on that socket data to reach control. For a real-time system such as a smart grid, it will be no longer relevant by the time the socket gets the data back several timesteps later. Thus, we want it to do everything in just one timestep like this:
-
+![](https://github.com/SCU-Smart-Grid-CPS/smart-grid-energy-simulation-research/blob/Tutorials/screenshots/TimestepPattern_NoDelay.png)
 A working example code can be found in the tutorials folder as timesync demo
 
 ### The procedure:
 1. Open the WebGME from timestep and click on one of the C2WInteractionRoot objects you want to have occur without a time delay.
 2. Under Property Editor -> Order, change "timestamp" to "receive"
+![](https://github.com/SCU-Smart-Grid-CPS/smart-grid-energy-simulation-research/blob/Tutorials/screenshots/receive_from_timestamp.png)
 3. Repeat for all other C2WInteractionRoot objects you want to have occur without a time delay. In this demo, these are sockToProc, sockToCtrl, procToCtrl. Do NOT change ctrlToSock.
 4. In Eclipse or other Java editor, make the following changes:
 * In control.java, processor.java, and socket.java, at the top, add the import line:
