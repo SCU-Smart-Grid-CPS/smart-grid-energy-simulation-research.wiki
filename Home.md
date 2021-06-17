@@ -6,4 +6,4 @@ The [UCEF Time Sync Tutorial](https://github.com/SCU-Smart-Grid-CPS/smart-grid-e
 
 The other pages show how to do various steps.
 
-[Energy Plus tutorials are coming soon]
+[Energy Plus Reference Guide](https://github.com/SCU-Smart-Grid-CPS/smart-grid-energy-simulation-research/blob/Tutorials/EnergyPlusReference_BW_2021_06.pdf)
