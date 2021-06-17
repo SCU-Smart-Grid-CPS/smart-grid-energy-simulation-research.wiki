@@ -1,4 +1,4 @@
-Open WebGME by clicking on the three hexagon icon at the top left of the UCEF VM. If you do not see it, try searching in the menu. Note version 1.1.0 does NOT have WebGME; use version 1.0.0
+Open WebGME by clicking on the three hexagon icon at the top left of the UCEF VM. If you do not see it, try searching in Applications -> Other. Note version 1.1.0 does NOT have WebGME; use version 1.0.0
 
 You will see a screen like this:   
 ![](https://github.com/SCU-Smart-Grid-CPS/smart-grid-energy-simulation-research/blob/Tutorials/screenshots/WebGME_init.png)
