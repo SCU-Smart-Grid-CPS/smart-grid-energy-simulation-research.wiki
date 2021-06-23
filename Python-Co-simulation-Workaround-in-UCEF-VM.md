@@ -1,25 +1,34 @@
 The optimizer simulation requires Python 3.7 or newer. However, the VM runs an old version of Ubuntu (16.04) where the newest available is Python 3.5! Lots of trial and error; here are the workarounds to save trouble for the future.
-Install newer Python using deadsnakes ppa. Terminal commands (paste one line at a time):
-`sudo add-apt-repository ppa:deadsnakes/ppa`
-`sudo apt update`
-Note: can install newer versions of Python as they become available; 3.9 was the newest when I did this. In theory anything 3.7 and newer will work. If you choose a different version, substitute that version number instead wherever you see 3.9
-`sudo apt install python3.9 python3.9-venv python3.9-dev`
+Install newer Python using deadsnakes ppa. Terminal commands (paste one line at a time):   
 
-Then following instructions from https://pip.pypa.io/en/stable/installing/
+     sudo add-apt-repository ppa:deadsnakes/ppa
+
+     sudo apt update
+
+Note: can install newer versions of Python as they become available; 3.9 was the newest when I did this. In theory anything 3.7 and newer will work. If you choose a different version, substitute that version number instead wherever you see 3.9
+
+     sudo apt install python3.9 python3.9-venv python3.9-dev
+
+Then following instructions from https://pip.pypa.io/en/stable/installing/     
 Paste the following commands in terminal: 
-`curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py`
-`python3.9 get-pip.py`
+
+     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+     python3.9 get-pip.py
 
 Note: in Ubuntu 18 and newer, python3 will activate python 3.7, and python will activate python 2.7. Likewise, must use pip3, not pip. However, in Ubuntu 16 (the UCEF VM), we must instead call python3.9, but because it was installed separately pip is just “pip”
 
 Check that it is correct:
-`python3.9 --version`
->> should be 3.9.#
-`python3.9 -m pip --version`
->> should be pip 21 or newer
+
+     python3.9 --version
+     >> should be 3.9.#
+
+     python3.9 -m pip --version
+     >> should be pip 21 or newer
 
 Code to install packages, where `<pkg_name>` is replaced by the name of the package in lower case: 
-`python3.9 -m pip install <pkg_name>`
+
+     python3.9 -m pip install <pkg_name>
+
 Note: other pip install commands without the python3.9 part will NOT work! It will try to use the old pip 
 
 Install the following packages:
@@ -31,13 +40,11 @@ Install the following packages:
 * Update: xlrd not needed. List updated to reflect this
 
 Now the simulation should work. Go to the folder where the simulation is kept, and run the following line:
-`python3.9 energyOptTset2hr.py <range1> <range2> <initial_temperature_°C>`
+
+     python3.9 energyOptTset2hr.py <range1> <range2> <initial_temperature_°C>
 
 
 Misc Notes:
 * NOT necessary to install or uninstall existing python, python3, pip, pip3, or other packages. Leave whatever is there
 * DO NOT update via update manager! Will break VM.
 * When installing, it will give annoying warnings about sudo apt autoremove and say a bunch of packages should be removed. Do NOT do this! It is confused and will remove things that are needed! 
-* Utils like text editor, zip file opener, etc vanished
-* GUI vanished after reboot, not sure how to restore
-* Ultimately had to start from scratch with new copy of VM
