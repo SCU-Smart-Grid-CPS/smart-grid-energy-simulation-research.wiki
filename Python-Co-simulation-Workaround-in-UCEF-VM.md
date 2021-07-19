@@ -1,4 +1,5 @@
-The optimizer simulation requires Python 3.7 or newer. However, the VM runs an old version of Ubuntu (16.04) where the newest available is Python 3.5! Lots of trial and error; here are the workarounds to save trouble for the future.
+# UCEF Version 1.0.0 BETA
+The optimizer simulation requires Python 3.7 or newer. However, the UCEF Version 1.0.0 BETA VM runs an old version of Ubuntu (16.04) where the newest available is Python 3.5! Lots of trial and error; here are the workarounds to save trouble for the future.
 Install newer Python using deadsnakes ppa. Terminal commands (paste one line at a time):   
 
      sudo add-apt-repository ppa:deadsnakes/ppa
@@ -38,8 +39,9 @@ Install the following packages:
 * openpyxl - I installed this because I got an error when running the simulation with only the four listed above. The error said  “`ValueError: Your version of xlrd is 2.0.1. In xlrd >= 2.0, only the xls format is supported. Install openpyxl instead.`”
 * Note: it is likely that xlrd is not needed; if you’re doing this in the future try skipping xlrd and see what happens and update here with the result.
 * Update: xlrd not needed. List updated to reflect this
+* ipypublish (Optional, for running epPostProcess and showing graphs in Python)
 
-Now the simulation should work. Go to the folder where the simulation is kept, and run the following line:
+Now the simulation should work. Go to the folder where the simulation is kept, and run the following line to test that it works:
 
      python3.9 energyOptTset2hr.py <range1> <range2> <initial_temperature_°C>
 
@@ -48,3 +50,10 @@ Misc Notes:
 * NOT necessary to install or uninstall existing python, python3, pip, pip3, or other packages. Leave whatever is there
 * DO NOT update via update manager! Will break VM.
 * When installing, it will give annoying warnings about sudo apt autoremove and say a bunch of packages should be removed. Do NOT do this! It is confused and will remove things that are needed! 
+
+
+# UCEF Version 1.1.0
+Python version 3.7 or newer is installed by default. Substitute every instance of `python3.9` above with `python3`.
+
+Additional Packages
+* `xlrd == 1.2.0` (newer versions of xlrd don't support xlsx files; the older UCEF had an older version working by default)
