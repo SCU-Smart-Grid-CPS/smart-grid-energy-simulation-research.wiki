@@ -1,5 +1,7 @@
 # UCEF Version 1.0.0 BETA
 The optimizer simulation requires Python 3.7 or newer. However, the UCEF Version 1.0.0 BETA VM runs an old version of Ubuntu (16.04) where the newest available is Python 3.5! Lots of trial and error; here are the workarounds to save trouble for the future.
+
+### Install Newer Python Version
 Install newer Python using deadsnakes ppa. Terminal commands (paste one line at a time):   
 
      sudo add-apt-repository ppa:deadsnakes/ppa
@@ -26,6 +28,7 @@ Check that it is correct:
      python3.9 -m pip --version
      >> should be pip 21 or newer
 
+### Package Installation
 Code to install packages, where `<pkg_name>` is replaced by the name of the package in lower case: 
 
      python3.9 -m pip install <pkg_name>
@@ -53,7 +56,24 @@ Misc Notes:
 
 
 # UCEF Version 1.1.0
-Python version 3.7 or newer is installed by default. Substitute every instance of `python3.9` above with `python3`.
+Python version 3.7 or newer is installed by default, so skip directly to Package Installation. Substitute every instance of `python3.9` above with `python3`.
 
-Additional Packages
+### Package Installation
+Code to install packages, where `<pkg_name>` is replaced by the name of the package in lower case: 
+
+     python3 -m pip install <pkg_name>
+
+Note: other pip install commands without the python3.9 part will NOT work! It will try to use the old pip 
+
+Install the following packages:
+* pandas (includes numpy by default)
+* os_sys (may not work - gave lots of errors)
+* cvxopt
+* numpy (may be installed by default)
+* openpyxl
 * `xlrd == 1.2.0` (newer versions of xlrd don't support xlsx files; the older UCEF had an older version working by default)
+* ipypublish (Optional, for running epPostProcess and showing graphs in Python)
+
+Now the simulation should work. Go to the folder where the simulation is kept, and run the following line to test that it works:
+
+     python3 energyOptTset2hr.py <range1> <range2> <initial_temperature_°C>
