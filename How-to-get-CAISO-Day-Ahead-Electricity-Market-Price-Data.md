@@ -1,7 +1,7 @@
-Version 0.9 - Stable, basic functionality
-Brian Woo-Shem
-Last updated: 2021-07-21
------------------------------------------------------------------------------------------------------------------
+Version 0.9 - Stable, basic functionality   
+Brian Woo-Shem   
+Last updated: 2021-07-21   
+
 CAISO Day Ahead Market rates determine pricing in the optimization simulation. Simulation program requires data for every 5 minute timestep for the entire simulation in one long column, but the main data source only gives us a graph one day at a time. This process can quickly obtain and convert the data format.
 
 Use this link format, but change the month, day, and year as indicated. For single digit days, use 01, 02,...
