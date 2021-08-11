@@ -1,4 +1,42 @@
-Version 0.9 - Stable, basic functionality   
+> Version 1.0 - Stable, Full Functionality   
+> Brian Woo-Shem   
+> Last updated: 2021-07-28   
+
+Automatically get any number of days CAISO wholesale price data in Python.
+Simply run this program with type of data and what dates as shown below, and it will generate a .csv with wholesale price data in a single column at 5 minute timesteps that can be plugged directly into UCEF and the optimizer script.
+
+Outputs csv with file name in format:  WholesaleRealTime_2019-12-21_2020-3-30.csv
+
+New script [getWholesaleCAISO.py](https://github.com/SCU-Smart-Grid-CPS/Energy-Co-Simulation-Pre-and-Post-Processing/blob/main/mesoweatherepw.py)
+
+**SYNTAX:**
+
+	getWholesaleCAISO.py <data_type> <year> <month> <day> <number_of_days> <optional_options>
+
+	<data_type>  d for day ahead, r for real time
+	<year>       four digit year of first day to get (eg. 2020)
+	<month>      month of the first day to get (eg. January, Jan, or 1)
+	<day>        day of month for the first day (eg. 21)
+	<number_of_days>    how many days to get data for. 1 = only get the day specified
+	<optional_options>  Additional parameters, optional
+	   -v      verbose: provide extra outputs for user readability
+	   -d      debug: provide detailed outputs for debugging
+	   -leap   include leap years in date calculation
+	   -s      Server Safe mode; adds delay to avoid crashing server but takes longer.
+	   -fast   fast unsafe: removes all time delays for fastest data acquisition. WARNING: you are responsible if this mode breaks something or violates the CAISO Terms of Use.
+
+For licensing info, run
+	getWholesaleCAISO.py -l
+
+**Required Modules:** beautifulsoup4, urllib3, numpy, os_sys, lxml, requests
+
+**Example Input:** 
+Returns week starting Aug 3, 2020 with day-ahead values
+
+    getWholesaleCAISO.py d 2020 8 3 7 
+
+-------------------------------------------------------------
+Version 0.9 - Stable, limited functionality, mostly manual operation   
 Brian Woo-Shem   
 Last updated: 2021-07-21   
 
